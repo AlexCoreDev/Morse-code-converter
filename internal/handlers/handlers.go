@@ -12,14 +12,6 @@ import (
 
 func GetHTML(w http.ResponseWriter, r *http.Request) {
 
-	// path := filepath.Join("..", "index.html")
-
-	// htmlPath, err := filepath.Abs(path)
-	// if err != nil {
-	// 	http.Error(w, "Неверный путь к html", http.StatusInternalServerError)
-	// 	return
-	// }
-
 	file, err := os.ReadFile("index.html")
 	if err != nil {
 		http.Error(w, "Не удалось прочитать html файл", http.StatusInternalServerError)
