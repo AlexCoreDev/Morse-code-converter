@@ -33,30 +33,20 @@ func GetHTML(w http.ResponseWriter, r *http.Request) {
 }
 
 func UploadHTML(w http.ResponseWriter, r *http.Request) {
-	// создание пути к файлу html.index
-	path := filepath.Join("..", "index.html")
-	htmlPath, err := filepath.Abs(path)
-	if err != nil {
-		http.Error(w, "Неверный путь к index.html", http.StatusInternalServerError)
-		return
-	}
 
-	// открыnтие файла html.index
-	file, err := os.Open(htmlPath)
+	file, header, err := r.FormFile("myFile")
 	if err != nil {
-		http.Error(w, "Не удалось открыть index.html", http.StatusInternalServerError)
+		http.Error(w, err.Error(), http.StatusInternalServerError)
 		return
 	}
 	defer file.Close()
 
-	// чтение файла html.index
 	buf, err := io.ReadAll(file)
 	if err != nil {
 		http.Error(w, "Ошибка чтения файла index.html", http.StatusInternalServerError)
 		return
 	}
 
-	// конвертация содержимого html.index в азбуку морзе
 	resultConvertHtml, err := service.CheckCode(string(buf))
 	if err != nil {
 		http.Error(w, err.Error(), http.StatusInternalServerError)
@@ -65,7 +55,7 @@ func UploadHTML(w http.ResponseWriter, r *http.Request) {
 
 	// создание имени для результата конвертации
 	nameTime := time.Now().UTC().String()
-	ext := filepath.Ext("index.html")
+	ext := filepath.Ext(header.Filename)
 	fileName := nameTime + ext
 
 	// создание и запись файла с результатом конвертации
