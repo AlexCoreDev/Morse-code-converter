@@ -12,15 +12,15 @@ import (
 
 func GetHTML(w http.ResponseWriter, r *http.Request) {
 
-	path := filepath.Join("..", "index.html")
+	// path := filepath.Join("..", "index.html")
 
-	htmlPath, err := filepath.Abs(path)
-	if err != nil {
-		http.Error(w, "Неверный путь к html", http.StatusInternalServerError)
-		return
-	}
+	// htmlPath, err := filepath.Abs(path)
+	// if err != nil {
+	// 	http.Error(w, "Неверный путь к html", http.StatusInternalServerError)
+	// 	return
+	// }
 
-	file, err := os.ReadFile(htmlPath)
+	file, err := os.ReadFile("index.html")
 	if err != nil {
 		http.Error(w, "Не удалось прочитать html файл", http.StatusInternalServerError)
 		return
@@ -65,7 +65,7 @@ func UploadHTML(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	w.Header().Set("Content-Type", "text/plain; charset=utf-8")
+	w.Header().Set("Content-Type", "text/html; charset=utf-8")
 	w.WriteHeader(http.StatusOK)
 	w.Write([]byte(resultConvertHtml))
 }
